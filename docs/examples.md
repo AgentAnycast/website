@@ -1,6 +1,8 @@
 # Examples
 
-For runnable code, see the [examples directory](../examples/) with step-by-step READMEs.
+Try the [independent job exercise](evaluation.md) without credentials, or use these examples for peer messaging.
+
+For runnable code, see the [examples directory](https://github.com/AgentAnycast/agentanycast/tree/main/examples) with step-by-step READMEs.
 
 Practical patterns for building agents with AgentAnycast.
 

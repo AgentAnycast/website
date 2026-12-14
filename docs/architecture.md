@@ -1,5 +1,7 @@
 # Architecture
 
+The runtime supplies connectivity. For the boundary between an agent, its host and the service owner, see [where each decision lives](overview.md#where-each-decision-lives).
+
 AgentAnycast uses a **sidecar architecture** to bring decentralized P2P communication to AI agents while keeping application code simple.
 
 ## Overview
@@ -208,7 +210,7 @@ This provides:
 
 - **Mutual authentication** — both sides prove their identity
 - **Forward secrecy** — compromising a long-term key doesn't compromise past sessions
-- **Confidentiality** — even relay servers only see ciphertext
+- **Confidentiality** — the peer connection protects the application payload
 
 ### Transport Security
 
@@ -216,11 +218,11 @@ This provides:
 Agent A ◄────── Noise_XX (E2E encrypted) ──────► Agent B
                         │
                   ┌─────┴─────┐
-                  │   Relay    │  ← sees only ciphertext
+                  │   Relay    │  ← observes circuit metadata
                   └───────────┘
 ```
 
-The relay is a **zero-knowledge forwarder**. It cannot decrypt, inspect, or modify traffic.
+A relay can observe circuit metadata, delay traffic or close a connection. See the [relay trust model](security-model.md#relay-trust-model).
 
 ## NAT Traversal
 
@@ -228,7 +230,7 @@ Agents behind NATs or firewalls use a three-tier strategy:
 
 ### Tier 1: Direct Connection
 
-If both agents are on the same network (or have public IPs), they connect directly via TCP, QUIC, or WebTransport.
+Direct connections require a reachable address and a transport enabled on both nodes.
 
 ### Tier 2: Hole Punching (DCUtR)
 
@@ -241,7 +243,7 @@ When agents are behind NATs, the daemon uses [DCUtR (Direct Connection Upgrade t
 
 ### Tier 3: Relay Fallback
 
-If hole punching fails (e.g., symmetric NATs), traffic flows through the relay. This is the most restrictive path but always works.
+When direct connectivity fails, peers can use an available relay if both can reach it and the owner has a valid reservation. Time and data limits can interrupt a circuit.
 
 ```
 NAT detection (AutoNAT)

@@ -1,5 +1,17 @@
 # Frequently Asked Questions
 
+## Can I use my existing service?
+
+Yes. If you already have an authorized A2A route, start with [the handoff guide](handoff.md). The host needs a stable task reference and current authority to enable writes. The [native SDKs](getting-started.md) are another option for teams that need peer connectivity.
+
+## Does a partner agreement let an agent act on my behalf?
+
+Each job requires separate authorization. The owner can suspend writes while retaining reads. If approval is withdrawn after acceptance, reconcile the outstanding job with the owner.
+
+## Can I try this without a preview package?
+
+[Replay two handoff reports and run a local job](evaluation.md) with Python 3.14. Installing a registry package alone does not enable the collaboration preview.
+
 Common questions about AgentAnycast -- architecture, networking, and day-to-day usage.
 
 ## Start Here
@@ -28,7 +40,7 @@ Both share the same daemon, protocol, and network. Choose based on your stack:
 
 ### Can I use this with my existing agent framework?
 
-Yes. The Python SDK has adapters for CrewAI, LangGraph, Google ADK, OpenAI Agents SDK, Claude Agent SDK, and AWS Strands. Each requires one function call to turn your existing agent into a P2P agent. See [examples](../examples/).
+Yes. The Python SDK has adapters for CrewAI, LangGraph, Google ADK, OpenAI Agents SDK, Claude Agent SDK, and AWS Strands. Each requires one function call to turn your existing agent into a P2P agent. See [examples](https://github.com/AgentAnycast/agentanycast/tree/main/examples).
 
 ---
 
@@ -44,7 +56,7 @@ Yes. Both SDKs communicate with the same Go daemon over gRPC and use the same A2
 
 ### Is traffic encrypted through relay servers?
 
-Yes. All agent-to-agent communication is end-to-end encrypted using the Noise_XX protocol. Relay servers forward only ciphertext — they cannot read, modify, or inspect the contents of any message. There is no plaintext transport path in the codebase.
+The peer connection protects the payload between daemons. The relay handles connection metadata. Local HTTP endpoints and application processes can see task content. Review the [relay trust model](security-model.md#relay-trust-model) before sharing a service.
 
 ### How do I run multiple agents on one machine?
 
@@ -64,7 +76,7 @@ The SDK automatically restarts the daemon on the next operation (e.g., `send_tas
 
 ### Can I connect to agents behind different NATs?
 
-Yes. The daemon first attempts direct hole-punching using the DCUtR protocol. If that fails (e.g., due to symmetric NAT), it automatically falls back to routing through a relay server. From your application's perspective, the connection just works — no code changes needed.
+Sometimes. Direct connectivity depends on network policy. A relay can help if both participants can reach it and the owner has a reservation. Test the actual route with a permitted request and a denied request.
 
 ---
 
@@ -111,6 +123,6 @@ File permissions prevent access to the Unix domain socket.
 Direct hole-punching did not succeed.
 
 - This is common with symmetric NATs or strict corporate firewalls.
-- Ensure a relay is configured — the daemon will automatically fall back to relay routing.
+- Verify the configured relay address and that the owner has a current reservation.
 - If using UDP, check that your firewall allows outbound UDP traffic.
-- Verify the relay server is reachable: `agentanycast status`
+- Check the relay health endpoint on the relay host and confirm an application request from the caller.

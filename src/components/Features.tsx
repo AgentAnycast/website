@@ -7,8 +7,8 @@ const FEATURES = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
       </svg>
     ),
-    title: 'End-to-End Encryption',
-    description: 'Noise_XX on libp2p + NaCl box on all transports. Envelope-layer encryption ensures E2E security across libp2p, NATS, and HTTP.',
+    title: 'Peer Encryption',
+    description: 'Native libp2p connections use encrypted channels between peers. Applications decide what each peer can do.',
     color: 'text-green',
     borderColor: 'border-green/20',
     bgColor: 'bg-green/5',
@@ -20,7 +20,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Multi-Transport',
-    description: 'libp2p, NATS, HTTP, and WebSocket transports. Select per-message or let the network choose. Add custom transports via the adapter interface.',
+    description: 'The native runtime supports libp2p and optional transport adapters. Check the requirements of each transport before deployment.',
     color: 'text-accent-light',
     borderColor: 'border-accent/20',
     bgColor: 'bg-accent/5',
@@ -32,7 +32,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'NAT Traversal',
-    description: 'AutoNAT detection, DCUtR hole punching, and Circuit Relay v2. Works from behind any firewall or NAT — zero configuration required.',
+    description: 'A direct path depends on both networks. Use a reachable circuit relay when direct connections fail.',
     color: 'text-orange-400',
     borderColor: 'border-orange-400/20',
     bgColor: 'bg-orange-400/5',
@@ -44,7 +44,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Skill-Based Routing',
-    description: 'Send tasks by capability, not address. Anycast routing discovers and routes to the best available agent automatically.',
+    description: 'Native discovery can look up peers advertising a skill. Verify permissions and suitability before delegating work.',
     color: 'text-purple',
     borderColor: 'border-purple/20',
     bgColor: 'bg-purple/5',
@@ -55,8 +55,8 @@ const FEATURES = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
       </svg>
     ),
-    title: 'Enterprise Ready',
-    description: 'Skill-based ACL, per-peer rate limiting, audit logging, and OpenTelemetry tracing. Prometheus metrics and Grafana dashboards included.',
+    title: 'Access and monitoring',
+    description: 'Configure peer access rules and review logs and metrics on the machines you operate.',
     color: 'text-yellow-400',
     borderColor: 'border-yellow-400/20',
     bgColor: 'bg-yellow-400/5',
@@ -68,7 +68,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'MCP Integration',
-    description: 'Built-in MCP server for 15+ AI platforms. MCP Remote Proxy wraps any MCP server as a P2P agent with one command.',
+    description: 'Use the MCP integration to expose selected agent operations to an MCP client. Check the separate preview for private HTTP forwarding.',
     color: 'text-rose-400',
     borderColor: 'border-rose-400/20',
     bgColor: 'bg-rose-400/5',
@@ -80,7 +80,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Multi-Language SDKs',
-    description: 'Python and TypeScript SDKs with async/await APIs. 6 framework adapters: CrewAI, LangGraph, Google ADK, OpenAI, Claude, Strands.',
+    description: 'Build native agents in Python or TypeScript. Check the SDK documentation for the operations each client supports.',
     color: 'text-cyan-400',
     borderColor: 'border-cyan-400/20',
     bgColor: 'bg-cyan-400/5',
@@ -92,7 +92,7 @@ const FEATURES = [
       </svg>
     ),
     title: 'Decentralized Identity',
-    description: 'Ed25519 keys with W3C DID (did:key, did:web, did:dns) and Verifiable Credentials. No certificates or central authority needed.',
+    description: 'Persistent keys identify a peer across restarts. Keep a protected backup and verify peer IDs before granting access.',
     color: 'text-teal-400',
     borderColor: 'border-teal-400/20',
     bgColor: 'bg-teal-400/5',
@@ -107,10 +107,10 @@ export default function Features() {
       <div ref={ref} className="fade-in-section max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Built for Production at Any Scale
+            Native SDK and runtime features
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
-            Everything you need to deploy AI agents that communicate securely across any network.
+            Available features depend on the SDK, daemon version and configured transport.
           </p>
         </div>
 

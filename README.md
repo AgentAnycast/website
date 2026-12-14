@@ -1,6 +1,6 @@
 # AgentAnycast Website
 
-The official homepage for [AgentAnycast](https://github.com/AgentAnycast) — a decentralized P2P runtime for the A2A (Agent-to-Agent) protocol.
+The official homepage for [AgentAnycast](https://github.com/AgentAnycast). The site explains how to connect independent agents, agree on a task and carry work across assistants.
 
 ## Development
 
@@ -15,7 +15,7 @@ npm run dev
 npm run build
 ```
 
-The production build is output to `dist/`.
+Add Markdown pages under `docs` and register each slug in `src/docs/index.ts`. The build generates direct HTML routes, a sitemap and a searchable React documentation site under `dist`.
 
 ## Deployment
 

@@ -1,83 +1,11 @@
+import { Link } from 'react-router-dom'
 import { useFadeIn } from '../hooks/useFadeIn'
 
-const COMPARISON = [
-  {
-    feature: 'Zero config',
-    agentanycast: true,
-    httpA2A: false,
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'E2E encryption',
-    agentanycast: 'Noise_XX',
-    httpA2A: 'TLS only',
-    ngrok: 'Partial',
-    directTcp: false,
-  },
-  {
-    feature: 'NAT traversal',
-    agentanycast: true,
-    httpA2A: false,
-    ngrok: true,
-    directTcp: false,
-  },
-  {
-    feature: 'Decentralized',
-    agentanycast: true,
-    httpA2A: false,
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'A2A protocol',
-    agentanycast: true,
-    httpA2A: true,
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'Skill discovery',
-    agentanycast: true,
-    httpA2A: false,
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'MCP server',
-    agentanycast: true,
-    httpA2A: false,
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'Multi-transport',
-    agentanycast: 'libp2p + NATS',
-    httpA2A: 'HTTP only',
-    ngrok: 'TCP tunnel',
-    directTcp: 'TCP only',
-  },
-  {
-    feature: 'Framework adapters',
-    agentanycast: '6 built-in',
-    httpA2A: 'Manual',
-    ngrok: false,
-    directTcp: false,
-  },
-  {
-    feature: 'Enterprise features',
-    agentanycast: 'ACL + audit',
-    httpA2A: false,
-    ngrok: false,
-    directTcp: false,
-  },
+const STEPS = [
+  ['Share one service', 'The build owner exposes a read-only verification tool and grants a known peer access for ten minutes.'],
+  ['Check the release', 'The agent asks the remote tool to compare staged files with an approved manifest. The files stay on the build machine.'],
+  ['Use the result', 'The coordinator checks the digest and mismatch counts before approving the next step. The owner withdraws access.'],
 ]
-
-function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <span className="text-green font-semibold">&#10003;</span>
-  if (value === false) return <span className="text-gray-600">&mdash;</span>
-  return <span className="text-yellow-400 text-xs">{value}</span>
-}
 
 export default function WhySection() {
   const ref = useFadeIn()
@@ -85,41 +13,31 @@ export default function WhySection() {
   return (
     <section className="py-24 px-6">
       <div ref={ref} className="fade-in-section max-w-5xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
+          <p className="text-accent-light text-sm font-mono mb-4">Private HTTP · Local preview</p>
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Why AgentAnycast?
+            Is the build machine ready to ship?
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            HTTP-based A2A requires public IPs, DNS, and TLS certificates. AgentAnycast
-            eliminates all of that with peer-to-peer networking that just works.
+            A release agent can check a remote build through MCP without a shell account
+            or a copy of the staging directory.
           </p>
         </div>
-
-        {/* Comparison table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-navy-700">
-                <th className="text-left py-3 px-4 text-gray-500 font-medium">Feature</th>
-                <th className="py-3 px-4 text-accent-light font-semibold">AgentAnycast</th>
-                <th className="py-3 px-4 text-gray-400 font-medium">HTTP A2A</th>
-                <th className="py-3 px-4 text-gray-400 font-medium">ngrok / Tailscale</th>
-                <th className="py-3 px-4 text-gray-400 font-medium">Direct TCP</th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARISON.map((row) => (
-                <tr key={row.feature} className="border-b border-navy-800/50">
-                  <td className="text-left py-3 px-4 text-gray-300">{row.feature}</td>
-                  <td className="py-3 px-4 text-center"><Cell value={row.agentanycast} /></td>
-                  <td className="py-3 px-4 text-center"><Cell value={row.httpA2A} /></td>
-                  <td className="py-3 px-4 text-center"><Cell value={row.ngrok} /></td>
-                  <td className="py-3 px-4 text-center"><Cell value={row.directTcp} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ol className="grid gap-8 md:grid-cols-3">
+          {STEPS.map(([title, detail], index) => (
+            <li key={title} className="border-t border-navy-700 pt-5">
+              <span className="text-accent-light font-mono text-sm">0{index + 1}</span>
+              <h3 className="text-white font-semibold mt-3 mb-2">{title}</h3>
+              <p className="text-gray-400 leading-relaxed">{detail}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="text-center text-gray-400 mt-10">
+          Both peers need the separate preview build.{' '}
+          <Link className="text-accent-light hover:underline" to="/docs/private-http-preview">
+            Check requirements and test coverage →
+          </Link>
+        </p>
       </div>
     </section>
   )

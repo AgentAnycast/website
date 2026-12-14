@@ -1,6 +1,10 @@
 # Getting Started
 
+This page runs two native peers. To continue a task across assistants, start with the [handoff walkthrough](handoff.md).
+
 This guide walks you through installing AgentAnycast and running your first pair of communicating agents.
+
+This guide covers the native SDK. For an existing service, [choose a local handoff, service check or paired route](/docs/private-http-preview). These evaluation builds have separate installation and compatibility requirements.
 
 ## Prerequisites
 
@@ -26,7 +30,7 @@ npm install agentanycast
 
 ## Fastest Way to Try It
 
-![AgentAnycast Demo](assets/demo.svg)
+![AgentAnycast Demo](/peer-demo.svg)
 
 Run a demo echo agent with one command:
 
@@ -188,11 +192,11 @@ handle = await node.send_task(
 
 On a local network, agents discover each other automatically via [mDNS](https://en.wikipedia.org/wiki/Multicast_DNS). When a `Node` starts, it broadcasts its presence on the LAN. Other nodes pick this up and connect automatically.
 
-This means **zero configuration** on a LAN — no IP addresses, no DNS, no relay servers. Just start two agents and they find each other.
+Both nodes must enable mDNS and share a network that permits multicast and peer connections. If discovery fails, verify the network policy and reachability.
 
 ## Going Cross-Network
 
-When agents are on different networks (e.g., across the internet), they need a **relay server** to find each other and establish connections.
+For agents on separate networks without a direct path, configure a **relay server** reachable by both agents.
 
 ### Deploy a relay
 

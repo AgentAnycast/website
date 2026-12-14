@@ -41,7 +41,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<LandingPage onSearchOpen={openSearch} />} />
           <Route path="/docs" element={<DocsLayout onSearchOpen={openSearch} />}>
-            <Route index element={<Navigate to="/docs/getting-started" replace />} />
+            <Route index element={<Navigate to="/docs/overview" replace />} />
             <Route path="*" element={<DocPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />

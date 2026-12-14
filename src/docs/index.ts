@@ -1,4 +1,10 @@
+import overview from '../../docs/overview.md?raw'
+import partnerships from '../../docs/partnerships.md?raw'
+import handoff from '../../docs/handoff.md?raw'
+import recovery from '../../docs/recovery.md?raw'
+import evaluation from '../../docs/evaluation.md?raw'
 import gettingStarted from '../../docs/getting-started.md?raw'
+import privateHttpPreview from '../../docs/private-http-preview.md?raw'
 import architecture from '../../docs/architecture.md?raw'
 import protocol from '../../docs/protocol.md?raw'
 import deployment from '../../docs/deployment.md?raw'
@@ -32,6 +38,7 @@ export interface DocEntry {
 }
 
 export const DOC_GROUPS = [
+  'Agent Collaboration',
   'Getting Started',
   'Core Concepts',
   'SDKs',
@@ -42,7 +49,13 @@ export const DOC_GROUPS = [
 ] as const
 
 export const docs: DocEntry[] = [
-  { slug: 'getting-started', title: 'Installation & Quick Start', content: gettingStarted, group: 'Getting Started' },
+  { slug: 'overview', title: 'Choose your path', content: overview, group: 'Agent Collaboration' },
+  { slug: 'partnerships', title: 'Agree on a capability', content: partnerships, group: 'Agent Collaboration' },
+  { slug: 'handoff', title: 'Switch assistants', content: handoff, group: 'Agent Collaboration' },
+  { slug: 'recovery', title: 'Recover a job', content: recovery, group: 'Agent Collaboration' },
+  { slug: 'evaluation', title: 'Replay the evidence', content: evaluation, group: 'Agent Collaboration' },
+  { slug: 'getting-started', title: 'Native SDK quick start', content: gettingStarted, group: 'Getting Started' },
+  { slug: 'private-http-preview', title: 'Private HTTP Preview', content: privateHttpPreview, group: 'Getting Started' },
   { slug: 'architecture', title: 'Architecture', content: architecture, group: 'Core Concepts' },
   { slug: 'protocol', title: 'Protocol Reference', content: protocol, group: 'Core Concepts' },
   { slug: 'python-sdk', title: 'Python SDK', content: pythonSdk, group: 'SDKs' },

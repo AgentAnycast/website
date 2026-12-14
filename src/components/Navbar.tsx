@@ -24,10 +24,9 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
   }, [])
 
   const landingLinks = [
-    { label: 'Features', href: '/#features' },
+    { label: 'Handoff', href: '/#handoff' },
     { label: 'Architecture', href: '/#architecture' },
     { label: 'Get Started', href: '/#get-started' },
-    { label: 'Ecosystem', href: '/#ecosystem' },
   ]
 
   const handleMenuClick = () => {
@@ -56,7 +55,7 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
         </Link>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-6">
           {landingLinks.map((link) => (
             <a
               key={link.href}
@@ -94,7 +93,7 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
           )}
 
           <a
-            href={GITHUB_URL}
+            aria-label="GitHub" href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
@@ -104,7 +103,7 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
         </div>
 
         {/* Mobile menu button */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           {onSearchOpen && (
             <button
               onClick={onSearchOpen}
@@ -130,7 +129,7 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
 
       {/* Mobile menu (landing page only) */}
       {!isOnDocsPage && menuOpen && (
-        <div className="md:hidden bg-navy-950/95 backdrop-blur-xl border-b border-navy-700/50 px-6 py-4 space-y-3">
+        <div className="lg:hidden bg-navy-950/95 backdrop-blur-xl border-b border-navy-700/50 px-6 py-4 space-y-3">
           {landingLinks.map((link) => (
             <a
               key={link.href}
@@ -149,7 +148,7 @@ export default function Navbar({ onMenuToggle, isDocsPage, onSearchOpen }: Props
             Docs
           </Link>
           <a
-            href={GITHUB_URL}
+            aria-label="GitHub" href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="block text-sm text-gray-400 hover:text-white transition-colors"

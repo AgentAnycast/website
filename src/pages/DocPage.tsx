@@ -1,4 +1,5 @@
-import { useParams, Navigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useLocation, useParams, Navigate } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeHighlight from 'rehype-highlight'
@@ -10,7 +11,17 @@ import TableOfContents from '../components/TableOfContents'
 import SEOHead from '../components/SEOHead'
 import CopyButton from '../components/CopyButton'
 
-const GITHUB_BASE = 'https://github.com/AgentAnycast/agentanycast/edit/main/docs'
+const GITHUB_BASE = 'https://github.com/AgentAnycast/website/edit/main/docs'
+
+// Resolve repository Markdown links against the source file, including nested
+// integration guides. Leave external URLs and unregistered documents alone.
+function docHref(file: string, href?: string): string | undefined {
+  if (!href || !/^(?:[a-zA-Z0-9_.-]+\/)*[a-zA-Z0-9_-]+\.md(?:#.*)?$/.test(href)) return href
+  const url = new URL(href, `https://docs.invalid/docs/${file}.md`)
+  if (!url.pathname.startsWith('/docs/')) return href
+  const slug = url.pathname.slice('/docs/'.length, -3).replace(/\/README$/, '')
+  return getDoc(slug) ? `/docs/${slug}${url.hash}` : href
+}
 
 function slugify(text: string): string {
   return text
@@ -22,21 +33,27 @@ function slugify(text: string): string {
 }
 
 export default function DocPage() {
-  const { '*': slug } = useParams()
+  const slug = useParams()['*']?.replace(/\/$/, '')
+  const { hash } = useLocation()
+
+  // The page is lazy-loaded, so the browser may have looked for the fragment
+  // before the Markdown heading existed.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [slug, hash])
 
   if (!slug) {
-    return <Navigate to="/docs/getting-started" replace />
+    return <Navigate to="/docs/overview" replace />
   }
 
   const doc = getDoc(slug)
 
   if (!doc) {
-    return <Navigate to="/docs/getting-started" replace />
+    return <Navigate to="/docs/overview" replace />
   }
 
-  const editUrl = slug.startsWith('integrations/')
-    ? `${GITHUB_BASE}/${slug}.md`
-    : `${GITHUB_BASE}/${slug}.md`
+  const file = slug === 'integrations' ? 'integrations/README' : slug
+  const editUrl = `${GITHUB_BASE}/${file}.md`
 
   return (
     <>
@@ -131,7 +148,7 @@ export default function DocPage() {
                   const isExternal = href?.startsWith('http')
                   return (
                     <a
-                      href={href}
+                      href={docHref(file, href)}
                       {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       {...props}
                     >

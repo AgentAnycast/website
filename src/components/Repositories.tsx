@@ -53,7 +53,7 @@ export default function Repositories() {
       <div ref={ref} className="fade-in-section max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Open Source Repositories
+            Project Repositories
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto text-lg">
             Each component is an independent repo with its own CI, releases, and license.

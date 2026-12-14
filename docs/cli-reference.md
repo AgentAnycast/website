@@ -1,5 +1,7 @@
 # CLI Reference
 
+For preview-only partner and work commands, follow the [host guide](handoff.md).
+
 ## Python SDK CLI (`agentanycast`)
 
 The Python SDK provides a Click-based CLI for interacting with the AgentAnycast network. Install it with:

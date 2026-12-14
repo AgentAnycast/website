@@ -13,8 +13,8 @@ export default function DocsLayout({ onSearchOpen }: Props) {
   const location = useLocation()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [location.pathname])
+    if (!location.hash) window.scrollTo(0, 0)
+  }, [location.pathname, location.hash])
 
   return (
     <div className="min-h-screen bg-navy-950">
@@ -23,7 +23,7 @@ export default function DocsLayout({ onSearchOpen }: Props) {
         isDocsPage
         onSearchOpen={onSearchOpen}
       />
-      <div className="flex">
+      <div className="flex pt-16">
         <DocsSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <main className="flex-1 min-w-0">
           <div className="max-w-[1100px] mx-auto px-6 py-10">

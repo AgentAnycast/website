@@ -6,8 +6,8 @@ interface Props {
   path?: string
 }
 
-const DEFAULT_TITLE = 'AgentAnycast - Decentralized P2P Runtime for AI Agents'
-const DEFAULT_DESC = 'Connect AI agents across any network. End-to-end encrypted with Noise_XX, automatic NAT traversal, skill-based anycast routing.'
+const DEFAULT_TITLE = 'AgentAnycast | Connect agents and keep work on track'
+const DEFAULT_DESC = 'Connect agents across private networks. Explore how independent teams agree on work, switch assistants and verify the outcome of a delegated job.'
 
 export default function SEOHead({ title, description, path = '/' }: Props) {
   const fullTitle = title ? `${title} | AgentAnycast` : DEFAULT_TITLE

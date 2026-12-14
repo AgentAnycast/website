@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import Logo from './Logo'
 
 const DOC_LINKS = [
+  { label: 'Work across agents', to: '/docs/overview' },
+  { label: 'Evidence', to: '/docs/evaluation' },
   { label: 'Getting Started', to: '/docs/getting-started' },
   { label: 'Architecture', to: '/docs/architecture' },
   { label: 'Deployment', to: '/docs/deployment' },
@@ -20,7 +22,7 @@ const SDK_LINKS = [
   { label: 'Python SDK', href: 'https://github.com/AgentAnycast/agentanycast-python' },
   { label: 'TypeScript SDK', href: 'https://github.com/AgentAnycast/agentanycast-ts' },
   { label: 'Go Daemon', href: 'https://github.com/AgentAnycast/agentanycast-node' },
-  { label: 'Proto', href: 'https://github.com/AgentAnycast/agentanycast-proto' },
+  { label: 'Proto', href: 'https://github.com/AgentAnycast/agentanycast/tree/main/proto' },
 ]
 
 export default function Footer() {
@@ -37,7 +39,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-gray-500 leading-relaxed">
-              Decentralized P2P runtime for the A2A protocol. Built on libp2p.
+              Connect independent agents, carry work across assistants and verify results.
             </p>
           </div>
 

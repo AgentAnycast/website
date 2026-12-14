@@ -1,5 +1,11 @@
 # Security Model
 
+## Who controls the next action?
+
+An authenticated connection identifies a peer. The service verifies each operation against its own policy. In the [handoff preview](handoff.md), a host also checks the active ticket, exact action and remaining budget. A model cannot approve a job. If another process can bypass the host using the same files or credentials, these local controls cannot constrain it. Keep that integration read-only.
+
+Withdrawal stops future local actions. Ask the service owner about in-flight work and [check the business record](recovery.md) before retrying.
+
 AgentAnycast provides defense-in-depth security through multiple complementary layers: transport-level encryption via Noise_XX, optional envelope-level end-to-end encryption via NaCl box, cryptographic identity with W3C DIDs, skill-level access control, per-source rate limiting, and audit logging.
 
 ## Transport Encryption
@@ -20,7 +26,7 @@ Properties:
 |---|---|
 | Mutual authentication | Both sides prove their identity during the handshake |
 | Forward secrecy | Compromising a long-term key does not compromise past sessions |
-| Confidentiality | Intermediaries (including relay servers) only see ciphertext |
+| Confidentiality | Protect payloads between the participating daemons. Routing metadata remains visible. |
 | Integrity | AEAD construction detects any modification in transit |
 
 Supported transports (all Noise-encrypted):
@@ -315,29 +321,25 @@ AgentAnycast's security model addresses the following threats:
 - **Unauthorized skill invocation** -- mitigated by ACL rules with default-deny semantics
 - **Denial of service from individual sources** -- mitigated by per-source rate limiting with token bucket
 - **Identity spoofing** -- mitigated by cryptographic Peer IDs derived from Ed25519 public keys
-- **Relay server reading traffic** -- mitigated by Noise_XX encryption; relay is a zero-knowledge forwarder
+- **Disclosure of task contents over the relay** — use authenticated peer connections and verify the intended peer ID.
 
 ### Relay Trust Model
 
-The relay server is designed as a **zero-knowledge forwarder**:
+The [libp2p circuit relay](https://github.com/libp2p/specs/blob/master/relay/circuit-v2.md) handles peer identities and circuit reservations. It can observe traffic volume and timing or interrupt a connection. On an encrypted peer connection, the two daemons protect the payload between them. The endpoints and their local applications still process plaintext. Treat each host as part of the trust boundary.
 
-- All traffic is end-to-end encrypted with Noise_XX before reaching the relay
-- The relay cannot decrypt, inspect, or modify message content
-- The relay only sees: source Peer ID, destination Peer ID, and encrypted bytes
-- The skill registry stores only metadata (skill IDs, tags, Peer IDs) -- no message content
-- Resource limits prevent abuse: max 2 minutes and 128 KiB per relayed connection, with per-peer and per-IP caps
-
-You can run your own relay server, eliminating any reliance on third-party infrastructure.
+A relay operator running a skill registry can also read the information submitted to that registry. Only register capabilities you intend to disclose. A reservation provides connectivity. The service owner must authorize each caller and operation.
 
 ### Relay Resource Limits
+
+Defaults for the current build use [libp2p v0.47.0](https://github.com/libp2p/go-libp2p/blob/v0.47.0/p2p/protocol/circuitv2/relay/resources.go). The operator can override the total reservations and byte budget. Inspect the reservation before sizing a workload.
 
 | Limit | Value | Purpose |
 |---|---|---|
 | Duration | 2 min | Max duration of a single relayed connection |
-| Data | 128 KiB | Max data per relayed connection |
+| Data | 128 KiB | Default per direction, shared by all streams on a circuit |
 | Reservations | 128 | Global max concurrent reservations |
-| Circuits | 16 | Max concurrent active relay circuits |
-| Per Peer | 4 | Max reservations per Peer ID |
+| Circuits | 16 | Max concurrent circuits per peer |
+| Per Peer | 1 | Max reservations per Peer ID |
 | Per IP | 8 | Max reservations per IP address |
 
 ### Known Limitations

@@ -4,13 +4,12 @@ import CopyButton from './CopyButton'
 import NetworkCanvas from './NetworkCanvas'
 import { useGitHubStars } from '../hooks/useGitHubStars'
 
-type PackageManager = 'pip' | 'npm' | 'uvx' | 'docker'
+type PackageManager = 'pip' | 'npm' | 'uvx'
 
 const INSTALL_CMDS: Record<PackageManager, string> = {
   pip: 'pip install agentanycast',
   npm: 'npm install agentanycast',
   uvx: 'uvx agentanycast-mcp',
-  docker: 'docker compose up -d',
 }
 
 export default function Hero() {
@@ -31,7 +30,7 @@ export default function Hero() {
         <div className="inline-flex items-center gap-3 mb-8">
           <div className="flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/5">
             <span className="w-2 h-2 rounded-full bg-green animate-pulse" />
-            <span className="text-sm text-accent-light font-medium">Open Source &middot; Apache 2.0</span>
+            <span className="text-sm text-accent-light font-medium">SDKs &middot; Apache 2.0</span>
           </div>
           {stars !== null && stars > 0 && (
             <a
@@ -62,8 +61,8 @@ export default function Hero() {
 
         {/* Subheadline */}
         <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-          Connect agents across any network and transport. End-to-end encrypted.
-          NAT traversal built in. Skill-based anycast routing. Zero configuration.
+          Connect agents on separate machines. Send a task to a known peer and
+          bring the result back over a direct connection or a relay you run.
         </p>
 
         {/* CTAs */}
@@ -72,7 +71,7 @@ export default function Hero() {
             to="/docs/getting-started"
             className="px-8 py-3 rounded-lg bg-accent hover:bg-accent-dark text-white font-semibold text-base transition-all hover:shadow-lg hover:shadow-accent/25"
           >
-            Get Started
+            Try the SDK
           </Link>
           <a
             href="https://github.com/AgentAnycast"

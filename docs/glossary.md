@@ -1,5 +1,16 @@
 # Glossary
 
+## Collaboration terms
+
+| Term | Meaning |
+| --- | --- |
+| Partner agreement | Terms accepted by two verified parties for a specific capability |
+| Assignment | Stable link between the caller, work item, delegation and original target |
+| Permit | Approval for one bounded action under the latest ticket revision |
+| Receipt | Evidence of what the service accepted under a specific grant |
+| Job | Independent execution that may outlive a service request |
+| Unknown | Evidence is insufficient to decide what happened. Query before acting again |
+
 Key terms and concepts used throughout the AgentAnycast documentation.
 
 ## A

@@ -8,7 +8,7 @@ interface Props {
 
 export default function DocsSidebar({ open, onClose }: Props) {
   const location = useLocation()
-  const currentSlug = location.pathname.replace('/docs/', '').replace('/docs', '')
+  const currentSlug = location.pathname.replace('/docs/', '').replace('/docs', '').replace(/\/$/, '')
 
   const grouped = DOC_GROUPS.map(group => ({
     group,
